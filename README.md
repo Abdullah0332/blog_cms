@@ -1,29 +1,57 @@
-# Next.js + Tailwind CSS Example
+# Blog CMS
 
-This example shows how to use [Tailwind CSS](https://tailwindcss.com/) [(v2.2)](https://blog.tailwindcss.com/tailwindcss-2-2) with Next.js. It follows the steps outlined in the official [Tailwind docs](https://tailwindcss.com/docs/guides/nextjs).
+A Next.js blog that loads posts, categories, authors and comments from GraphCMS (now Hygraph) over GraphQL.
 
-It uses the new [`Just-in-Time Mode`](https://tailwindcss.com/docs/just-in-time-mode) for Tailwind CSS.
+## Features
 
-## Preview
+- Home page with a post list and a carousel of featured posts
+- Post pages with formatted content, author details, and related posts
+- Category pages
+- Sidebar with recent or related posts and the category list
+- Comment form, which sends comments to GraphCMS through a Next.js API route
+- Option to remember the commenter's name and email in the browser
 
-Preview the example live on [StackBlitz](http://stackblitz.com/):
+## Built with
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/vercel/next.js/tree/canary/examples/with-tailwindcss)
+- Next.js and React
+- graphql-request
+- Tailwind CSS and Sass
+- react-multi-carousel, Moment.js and html-react-parser
 
-## Deploy your own
+The project started from the Next.js `with-tailwindcss` example.
 
-Deploy the example using [Vercel](https://vercel.com?utm_source=github&utm_medium=readme&utm_campaign=next-example):
+## Project structure
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/git/external?repository-url=https://github.com/vercel/next.js/tree/canary/examples/with-tailwindcss&project-name=with-tailwindcss&repository-name=with-tailwindcss)
-
-## How to use
-
-Execute [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app) with [npm](https://docs.npmjs.com/cli/init) or [Yarn](https://yarnpkg.com/lang/en/docs/cli/create/) to bootstrap the example:
-
-```bash
-npx create-next-app --example with-tailwindcss with-tailwindcss-app
-# or
-yarn create next-app --example with-tailwindcss with-tailwindcss-app
+```
+pages/        home, post and category pages, and the comments API route
+components/   post cards, post detail, comments, header and layout
+sections/     featured posts carousel
+services/     GraphQL queries
+styles/       global styles
 ```
 
-Deploy it to the cloud with [Vercel](https://vercel.com/new?utm_source=github&utm_medium=readme&utm_campaign=next-example) ([Documentation](https://nextjs.org/docs/deployment)).
+## Getting started
+
+Requires Node.js and a GraphCMS project with post, author, category and comment models that match the queries in `services/index.js`.
+
+```bash
+npm install
+npm run dev
+```
+
+The development server runs at http://localhost:3000. `npm run build` followed by `npm start` runs a production build.
+
+## Environment variables
+
+Set these in a `.env` file in the project root. `.env.example` lists the names.
+
+| Name | Purpose |
+| --- | --- |
+| `NEXT_PUBLIC_GRAPHCMS_ENDPOINT` | GraphCMS content API URL, visible in the browser |
+| `GRAPH_CMS_TOKEN` | GraphCMS token used on the server to create comments |
+
+## Status and limitations
+
+- Learning project from 2021. Most of its libraries are older versions, while `next` is set to `latest` in `package.json`, which may not match them.
+- `sections/AdjacentPosts.jsx` is unfinished. It is not used on any page, and the `getAdjacentPosts` query it imports does not exist.
+- New posts need a rebuild to appear, because pages are generated at build time.
